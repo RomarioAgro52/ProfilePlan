@@ -29,11 +29,11 @@ def main(argv=None):
         return 2
     folders, files, sizes = zip(*source.values())
     print(f'Profiles: {len(source)}   Folders: {sum(folders)}   Files: {sum(files)}')
-    print(f'Total: {sum(sizes):.6f} GB   Reserve: {args.reserve}%   Required: {needed:.2f} GB')
+    print(f'Total: {sum(sizes):f} GB   Reserve: {args.reserve}%   Required: {needed:.2f} GB')
     if free < needed:
-        print(f'SHORT {needed - free:.2f} GB (free: {free} GB)')
+        print(f'SHORT {needed - free:f} GB (free: {free} GB)')
     else:
-        print(f'SPACE OK (free: {free} GB, margin: {free - needed:.2f} GB)')
+        print(f'SPACE OK (free: {free} GB, margin: {free - needed:f} GB)')
     if args.packages:
         for line in changes:
             print(line)

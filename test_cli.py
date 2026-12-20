@@ -26,6 +26,9 @@ class CliTests(unittest.TestCase):
     def test_shortage(self):
         self.check_run(['--free', '1,49'], 1, 'SHORT 0.01')
 
+    def test_tiny_shortage(self):
+        self.check_run(['--free', '1.499999'], 1, 'SHORT 0.000001 GB')
+
     def test_changed(self):
         target = self.src.with_name('packages.csv')
         target.write_text('id;folders;files;gb\na;1;3;1.25\n', encoding='utf-8')
