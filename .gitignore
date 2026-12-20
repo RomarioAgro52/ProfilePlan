@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.log
+*.zip
+*.pst
+*.bak
+*.csv
+!examples/*.csv
+local/
+private/
+.idea/
+.vscode/
